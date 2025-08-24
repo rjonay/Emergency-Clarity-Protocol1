@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Clarity Protocol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.4;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            background: #dc3545;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .step {
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #dee2e6;
+        }
+
+        .step-header {
+            background: #343a40;
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .step-content {
+            padding: 15px;
+        }
+
+        .stop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stop-item {
+            background: white;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .stop-letter {
+            font-size: 20px;
+            font-weight: bold;
+            color: #dc3545;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .rating-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #dee2e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .rating-btn:hover {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+
+        .grounding-list {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .grounding-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .grounding-label {
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .triage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .triage-box {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .triage-title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+
+        .triage-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            min-height: 40px;
+            resize: vertical;
+        }
+
+        .energy-check {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .energy-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .energy-options {
+            display: flex;
+            gap: 10px;
+        }
+
+        .energy-btn {
+            padding: 6px 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .energy-btn:hover {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .task-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .reminder {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .action-btn {
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #218838;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .triage-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🚨 EMERGENCY CLARITY PROTOCOL 🚨</div>
+            <div class="subtitle">When Mental Fog Strikes - Your Recovery Guide</div>
+        </div>
+
+        <div class="step">
+            <div class="step-header">⚡ IMMEDIATE RESPONSE (2-3 min)</div>
+            <div class="step-content">
+                <div class="stop-grid">
+                    <div class="stop-item">
+                        <span class="stop-letter">S</span>
+                        STOP what you're doing
+                    </div>
+                    <div class="stop-item">
+                        <span class="stop-letter">T</span>
+                        TAKE 3 deep breaths
+                    </div>
+                    <div class="stop-item">
+                        <span class="stop-letter">O</span>
+                        OBSERVE your state
+                    </div>
+                    <div class="stop-item">
+                        <span class="stop-letter">P</span>
+                        PAUSE before acting
+                    </div>
+                </div>
+                
+                <div style="font-weight: bold; margin-bottom: 10px;">Rate your stress level right now:</div>
+                <div class="rating-scale">
+                    <div class="rating-btn" onclick="selectRating(this, 1)">1</div>
+                    <div class="rating-btn" onclick="selectRating(this, 2)">2</div>
+                    <div class="rating-btn" onclick="selectRating(this, 3)">3</div>
+                    <div class="rating-btn" onclick="selectRating(this, 4)">4</div>
+                    <div class="rating-btn" onclick="selectRating(this, 5)">5</div>
+                    <div class="rating-btn" onclick="selectRating(this, 6)">6</div>
+                    <div class="rating-btn" onclick="selectRating(this, 7)">7</div>
+                    <div class="rating-btn" onclick="selectRating(this, 8)">8</div>
+                    <div class="rating-btn" onclick="selectRating(this, 9)">9</div>
+                    <div class="rating-btn" onclick="selectRating(this, 10)">10</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-header">🧠 BRAIN DUMP (3-5 min)</div>
+            <div class="step-content">
+                <div style="font-weight: bold; margin-bottom: 10px;">Write everything racing through your mind:</div>
+                <textarea class="textarea" placeholder="Urgent concerns, background worries, tasks you're remembering, decisions waiting..."></textarea>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-header">⚓ GROUNDING - 5-4-3-2-1</div>
+            <div class="step-content">
+                <div class="grounding-list">
+                    <div class="grounding-item">
+                        <span class="grounding-label">5 things I can see:</span>
+                        <input type="text" style="width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div class="grounding-item">
+                        <span class="grounding-label">4 things I can touch:</span>
+                        <input type="text" style="width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div class="grounding-item">
+                        <span class="grounding-label">3 things I can hear:</span>
+                        <input type="text" style="width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div class="grounding-item">
+                        <span class="grounding-label">2 things I can smell:</span>
+                        <input type="text" style="width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div class="grounding-item">
+                        <span class="grounding-label">1 thing I can taste:</span>
+                        <input type="text" style="width: 100%; margin-top: 5px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-header">🎯 PRIORITY TRIAGE</div>
+            <div class="step-content">
+                <div class="triage-grid">
+                    <div class="triage-box">
+                        <div class="triage-title">MUST DO NOW:</div>
+                        <textarea class="triage-input" placeholder="Genuine urgencies..."></textarea>
+                    </div>
+                    <div class="triage-box">
+                        <div class="triage-title">CAN WAIT 2 HOURS:</div>
+                        <textarea class="triage-input" placeholder="Important but not urgent..."></textarea>
+                    </div>
+                    <div class="triage-box">
+                        <div class="triage-title">TOMORROW:</div>
+                        <textarea class="triage-input" placeholder="Lower priority..."></textarea>
+                    </div>
+                    <div class="triage-box">
+                        <div class="triage-title">RELEASE:</div>
+                        <textarea class="triage-input" placeholder="Doesn't need attention..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-header">⚡ ENERGY CHECK & NEXT ACTION</div>
+            <div class="step-content">
+                <div class="energy-check">
+                    <div class="energy-item">
+                        <span>Mental Energy:</span>
+                        <div class="energy-options">
+                            <div class="energy-btn" onclick="selectEnergy(this, 'mental')">Low</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'mental')">Medium</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'mental')">High</div>
+                        </div>
+                    </div>
+                    <div class="energy-item">
+                        <span>Physical Energy:</span>
+                        <div class="energy-options">
+                            <div class="energy-btn" onclick="selectEnergy(this, 'physical')">Low</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'physical')">Medium</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'physical')">High</div>
+                        </div>
+                    </div>
+                    <div class="energy-item">
+                        <span>Emotional Energy:</span>
+                        <div class="energy-options">
+                            <div class="energy-btn" onclick="selectEnergy(this, 'emotional')">Low</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'emotional')">Medium</div>
+                            <div class="energy-btn" onclick="selectEnergy(this, 'emotional')">High</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="font-weight: bold; margin-bottom: 10px;">Choose ONE task for the next 15-25 minutes:</div>
+                <input type="text" class="task-input" placeholder="Single focused task that matches your current energy...">
+                
+                <div class="quick-actions">
+                    <button class="action-btn">Start 15-min timer</button>
+                    <button class="action-btn">Set reminder</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="reminder">
+            <div style="font-size: 18px; margin-bottom: 10px;">Remember:</div>
+            <div>Mental fog is temporary. This too shall pass.</div>
+            <div style="margin-top: 5px;">You have survived every mental fog episode before this one.</div>
+        </div>
+    </div>
+
+    <script>
+        function selectRating(element, rating) {
+            // Remove previous selections
+            document.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.style.background = 'white';
+                btn.style.color = '#333';
+                btn.style.borderColor = '#dee2e6';
+            });
+            
+            // Highlight selected rating
+            element.style.background = '#dc3545';
+            element.style.color = 'white';
+            element.style.borderColor = '#dc3545';
+        }
+        
+        function selectEnergy(element, type) {
+            // Remove previous selections in this category
+            element.parentElement.querySelectorAll('.energy-btn').forEach(btn => {
+                btn.style.background = 'white';
+                btn.style.color = '#333';
+                btn.style.borderColor = '#dee2e6';
+            });
+            
+            // Highlight selected energy level
+            element.style.background = '#007bff';
+            element.style.color = 'white';
+            element.style.borderColor = '#007bff';
+        }
+    </script>
+</body>
+</html>
